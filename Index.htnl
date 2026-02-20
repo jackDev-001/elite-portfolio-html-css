@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Cyber Portfolio</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+  scroll-behavior:smooth;
+}
+
+/* BODY */
+body{
+  background:#050505;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(#00f0ff,#ff00ff);
+  border-radius:10px;
+}
+
+/* VIDEO BACKGROUND */
+.video{
+  position:fixed;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+}
+
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  z-index:-2;
+}
+
+/* FLOATING GLOW BLOBS */
+.blob{
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:linear-gradient(45deg,#00f0ff,#ff00ff);
+  border-radius:50%;
+  filter:blur(140px);
+  animation:float 12s infinite alternate;
+}
+
+.blob:nth-child(1){top:-120px;left:-120px;}
+.blob:nth-child(2){bottom:-150px;right:-150px;}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(120px);}
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.05);
+  z-index:999;
+}
+
+nav h1{
+  background:linear-gradient(90deg,#00f0ff,#ff00ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:35px;
+}
+
+nav ul li{
+  cursor:pointer;
+  transition:.4s;
+}
+
+nav ul li:hover{
+  transform:scale(1.2);
+  color:#00f0ff;
+}
+
+/* SECTIONS */
+section{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  scroll-snap-align:start;
+}
+
+html{scroll-snap-type:y mandatory;}
+
+/* HERO */
+.hero h2{
+  font-size:70px;
+  background:linear-gradient(90deg,#00f0ff,#ff00ff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 20px #00f0ff;}
+  to{text-shadow:0 0 50px #ff00ff;}
+}
+
+.btn{
+  margin-top:30px;
+  padding:15px 45px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+  background:linear-gradient(45deg,#00f0ff,#ff00ff);
+  color:white;
+  transition:.4s;
+}
+
+.btn:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 40px #00f0ff;
+}
+
+/* SKILLS GRID */
+.skills{
+  width:85%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.card{
+  padding:50px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border-radius:25px;
+  transition:.5s;
+  position:relative;
+  overflow:hidden;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:rotateY(12deg) scale(1.08);
+  box-shadow:0 30px 70px rgba(0,0,0,.8);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:-100%;
+  left:0;
+  background:linear-gradient(180deg,transparent,#00f0ff);
+  transition:.5s;
+}
+
+.card:hover::before{top:0;}
+
+/* PROJECT SLIDER CSS ONLY */
+.slider{
+  width:80%;
+  display:flex;
+  overflow:auto;
+  gap:30px;
+  scroll-snap-type:x mandatory;
+}
+
+.project{
+  min-width:300px;
+  height:200px;
+  background:linear-gradient(45deg,#ff00ff,#00f0ff);
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  scroll-snap-align:center;
+  transition:.4s;
+}
+
+.project:hover{
+  transform:scale(1.1) rotate(2deg);
+  box-shadow:0 0 40px #ff00ff;
+}
+
+/* PARALLAX EFFECT */
+.parallax{
+  background:url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+  background-size:cover;
+  background-attachment:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+}
+
+/* LOADER */
+.loader{
+  width:90px;
+  height:90px;
+  border:9px solid rgba(255,255,255,0.2);
+  border-top:9px solid #00f0ff;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+/* FOOTER */
+footer{
+  padding:40px;
+  text-align:center;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+}
+
+@media(max-width:768px){
+  .hero h2{font-size:38px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop class="video">
+  <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="blob"></div>
+<div class="blob"></div>
+
+<nav>
+  <h1>EliteDev</h1>
+  <ul>
+    <li>Home</li>
+    <li>Skills</li>
+    <li>Projects</li>
+    <li>Contact</li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h2>Cyber UI Experience</h2>
+  <p>Pure HTML + CSS | No JavaScript</p>
+  <button class="btn">Start Journey</button>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card">HTML Advanced</div>
+    <div class="card">CSS Master</div>
+    <div class="card">UI/UX Effects</div>
+    <div class="card">Responsive Layout</div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="slider">
+    <div class="project">Portfolio</div>
+    <div class="project">AI Tool</div>
+    <div class="project">Startup</div>
+    <div class="project">Dashboard</div>
+  </div>
+</section>
+
+<section class="parallax">
+  PARALLAX SECTION
+</section>
+
+<section>
+  <h2>Loading Animation</h2>
+  <div class="loader"></div>
+</section>
+
+<footer>
+  © 2026 Elite Developer | Final HTML + CSS Build
+</footer>
+
+</body>
+</html>
